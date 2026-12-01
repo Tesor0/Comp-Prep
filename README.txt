@@ -1,30 +1,27 @@
-A+ PREP LAB 2.1 — V15 (220-1201 / 220-1202)
-Design and progress update • November 30, 2026
+COMP-PREP 3.1 — incremental update
 
-QUICK START — WINDOWS / MAC
-1. Download the standalone HTML or extract the ZIP into a permanent folder such as Documents/Aplus-Prep.
-2. Open index.html (or the standalone HTML) in Chrome or Edge. On Windows, right-click > Open with > Google Chrome / Microsoft Edge if needed.
-3. Check the navigation area for “Autosave on · this browser”. This is a storage availability check, not a guarantee against future browser data deletion.
-4. Start a practice session. Answer a few questions, use Save & exit, then close and reopen the same file in the same browser profile. Check the dashboard and Resume session to verify local persistence.
-5. Keep the HTML in the same location and use the same browser profile. Do not use Incognito or rely on the ChatGPT preview. File URL storage behavior varies by browser.
-6. After every study day, use Progress & backup > Export progress. Save the dated JSON to a private folder (or personal cloud storage). Import progress restores compatible history, notes, bookmarks, exam history and unfinished sessions. Import replaces current progress; it does not merge. Timed mock exams retain their original deadline even if closed or transferred. Study mode is untimed.
-7. To move devices or upgrade, export on the old version first, then import in the new version. Do not publish your personal progress JSON. There is no automatic cloud sync.
+New: due-review queue (one representative per family, missed then guessed then scheduled); quick practice lengths 5/10/25/50; objective readiness checklist; exam-only review flags with jump shortcuts and a submission warning; local recovery copy before confirmed imports/resets when storage permits. Recovery restore replaces current progress, after confirmation, and attempts to checkpoint the outgoing progress. Recovery can be deleted separately. The question bank and mock forms remain identical to v3.0 (1,749 items). No new AI credentials or backend are required if you previously configured the v3.0 Worker; its private key must be re-entered after an app restart. No automatic cloud sync.
 
-FREE HOSTING — GITHUB PAGES
-1. Create a public repository, e.g. aplus-prep, at https://github.com/new.
-2. Extract this ZIP. Upload ONLY these five website files to the repository root: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png. Commit to main. Source folder, README and progress JSON are not needed.
-3. Settings > Pages > Build and deployment > Source: Deploy from a branch > main / (root) > Save.
-4. Once deployed, open the URL shown in Settings > Pages (normally https://USERNAME.github.io/aplus-prep/). Bookmark it.
-5. Import your local backup there. The hosted site has separate browser storage from the downloaded file; devices and browser profiles also have separate storage.
-6. On iPhone open the hosted site in Safari > Share > Add to Home Screen > Open as Web App if offered > Add. Open that icon and import your JSON backup if necessary. On supported desktop browsers, use Install app if offered.
-7. Offline access via service worker is designed to work after a successful online visit. Test it by going offline and reopening. The standalone HTML is an offline alternative.
-Official guides: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site and https://docs.github.com/en/pages/quickstart
+UPDATE: finish any exam and export a private JSON backup. Upload index.html, manifest.webmanifest, sw.js, icon-192.png and icon-512.png to the root of the existing GitHub repository. Commit to main. Keep the same URL. Reopen online and check the 3.1 badge. Verify progress before importing a backup; importing replaces current data. Do not publish private backups or credentials.
 
-STUDY ROUTINE
-Start Core 1. Select Study mode, choose an objective/domain, and use 25-question sessions. Review every option explanation. Mix scenarios and PBQs, use adaptive and missed-item review, and consult lessons and references. Use timed forms 1–4 when ready. Save form 5 for fresh-family readiness. Target 85–90% on unfamiliar items as a heuristic, not an official passing threshold. Then repeat for Core 2.
+TESTING: JavaScript syntax and Chromium in-page smoke tests (simulated localStorage) passed for home, due review, study session, exam flags and session flag validation, recovery restore, and statistics. Actual browser navigation was blocked by the test environment; real-device storage and service-worker updates are not verified. Full original bank and exam forms compared equal.
 
-WHAT CHANGED
-Same exact embedded bank as 2.0 (1,633 items, 61 PBQs, 10 mock exams, 63 lessons, 656 flashcards). Responsive desktop sidebar, scrollable mobile navigation, clearer progress cards, prominent resume button, readable question panels, dark theme refinements, visible storage status, dated backups, validated compatible session restoration. Existing local storage key preserved. Original 2.0 unaffected.
+COMP-PREP 3.0 — CompTIA A+ V15 (220-1201 / 220-1202)
 
-TESTS / LIMITATIONS
-Chromium in-page tests passed for design, mobile width, quiz feedback, partial-credit PBQs, backups and active session restoration, timer and results, notes, planner, flashcards and glossary. Direct file navigation was blocked by the test environment; localStorage was simulated. Actual browser persistence, hosted PWA caching, and real iPhone installation require user verification. This is independent original practice, not actual exam content or a guarantee of passing. No question content changed in 2.1. Earlier limitations are documented in source/README-v2.txt. No site has been publicly deployed.
+UPDATE YOUR EXISTING WEBSITE WITHOUT CHANGING ITS ADDRESS
+1. In your current app, finish any active mock exam and select Progress & backup / Export progress. Save the JSON privately. Do not delete the old app or clear Safari storage.
+2. Extract this website ZIP. Go to https://github.com/tesor0/Comp-Prep and sign in.
+3. Add file > Upload files. Drag only index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png into the upload area. Replace the five existing files in the repository root and commit them together to the published branch. Leave GitHub Pages settings unchanged. Do NOT upload the progress backup, Worker files, or access key.
+4. After GitHub Pages completes deployment, open https://tesor0.github.io/Comp-Prep/ in your existing browser. Confirm the header says 3.0. On iPhone, reopen the installed app while online. If necessary visit the hosted site, reload while online and reopen the app. Settings > Check for update is available in 3.0. Keep the same installed app and browser context to avoid losing its separate storage.
+5. The existing browser storage key and all 1,633 previous items, IDs, options, and ten existing exam forms are retained. Existing aggregate progress should carry over in the same browser/app context. If missing, Settings > Progress & backup > Import progress and select your private backup. Import replaces data; it does not merge. Detailed new session history starts in v3.0 because older backups did not contain all individual answers and timings. Data on different devices is not automatically synced.
+6. Test a short quiz, close and reopen, and check saving. Test offline by opening once online and reopening with connectivity off; actual iPhone PWA storage and cache behavior must be verified on your device.
+
+NEW FEATURES
+Mobile-first blue/navy interface and desktop workspace, persistent bottom navigation on phones, question-focused quiz view, instant option explanations, quick study, smart review, daily goal and challenge, searchable history, subject statistics, study time, first-attempt accuracy, bookmark and report tracking, text size and optional vibration where supported. Previous lessons, planner, flashcards, references and mock exams remain. History retains up to 250 sessions or 10,000 detailed attempts; older detailed sessions can be trimmed while aggregate records remain. Export backups regularly.
+1,749 items: 1,312 recall, 282 applied scenarios, 70 multiple-response and 85 PBQ-style items. Core 1: 808; Core 2: 941. Added 116 original questions (77 scenarios, 15 multi, 24 PBQs); every numbered objective has new coverage. Existing 10 90-item mock forms retained (5 per core, the fifth reserved). Existing explanations preserved. New content is grounded in official exam objectives and technical documentation; selected technical verification and structural validation were done, not a comprehensive expert audit of all legacy answers or every exam sub-bullet. All are unofficial practice, not leaked or guaranteed actual exam questions.
+
+TUTOR
+Offline reference tutor is included immediately. It uses the local question bank and objective notes; not a generative model. It can offer non-revealing study hints and explain checked answers. Online generative tutoring requires the separate Comp_Prep_3.0_AI_Tutor.zip package and your own Cloudflare Workers Free account. Follow its SETUP.txt. Never place a token or secret in public GitHub code. Online credentials live only in app memory; re-enter after restart. The free account has a limited daily quota and provider availability can change. Exam modes disable tutor and study navigation until submission; this is a study feature, not a tamper-proof proctoring system. Offline learning works without Cloudflare.
+
+VALIDATION AND LIMITATIONS
+Chromium in-page mobile and desktop tests passed for practice, answer feedback, hint, history, bookmark, statistics, settings, new and old backup migration, PBQ partial credit, reserved 90-item exam, exam tutor lock, timer expiry and results, simulated online tutor, secret exclusion, offline fallback, and legacy study tools. Local browser storage was simulated because direct file navigation is blocked in the test environment. Worker tests use simulated AI and rate limiter bindings; real Cloudflare deployment and inference are not verified. Actual GitHub Pages deployment, PWA caching and iPhone operation are not tested. No changes were made to your live repository. The user must publish the five files and configure the optional Worker.

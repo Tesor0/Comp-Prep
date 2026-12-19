@@ -1,0 +1,31 @@
+Comp-Prep | Question review notes
+19 December 2026
+
+Scope
+I ran structural checks on all 1,852 questions in the 4.0 bank and repeated the checks after applying the 33 targeted item changes in this review. This count excludes the newly supplied transcript sets and any additional changes made in the final integration.
+
+The checks found no duplicated normalized question stems, missing objective groups, blank option explanations, invalid correct-choice counts or broken original answer indices. The 10 fixed forms preserved their 90-question lengths, and no question IDs overlap between forms. Reversed recall prompts and related scenarios can still test the same fact. Technical accuracy requires judgment beyond these checks.
+
+Targeted review
+I examined ambiguous wording, repeated cases and weak alternatives in selected questions. Thirteen stems changed. Ten items received option or rationale revisions. Six typed exercises received more specific instructions or accepted equivalent answers. Some changes overlap. Other edits attach a more specific source. No primary answer index or required PBQ answer changed. Historical sessions refer to question IDs, so older answers can appear alongside revised text.
+
+Examples
+• v2s83 now distinguishes GNU grep whole-word matching from a substring search. The older version requested a word but used a command that also matched longer strings.
+• v3-pbq-12 asks for repair as well as checking. A scan-only answer would also have fitted the old prompt.
+• v2p23 and v3-pbq-12 accept additional equivalent netstat switch orders.
+• v3-scenario-10 now asks how replacing a printer adapter affects its reservation. v3-scenario-6 states the direction of the request and excludes relays.
+• v3-scenario-69 adds a lost differential. v3-multi-14 separates protecting backup copies from proving that a restore works.
+
+This was a technical spot review alongside automated screening. There is no claim that a specialist independently verified every fact or that typed exercises accept every valid command spelling. Practice results do not predict official scores.
+
+References used for the targeted review
+https://www.gnu.org/s/grep/manual/grep.pdf#page=26
+https://www.gnu.org/s/coreutils/manual/coreutils.pdf#page=44
+https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc
+https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+https://learn.microsoft.com/windows-server/administration/windows-commands/nslookup
+https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-scopes
+https://www.rfc-editor.org/pdfrfc/rfc2131.txt.pdf#page=23
+https://www.ibm.com/think/topics/backup-as-a-service
+https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C_.pdf#page=3

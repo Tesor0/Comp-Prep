@@ -1,11 +1,11 @@
 {
-  "name": "Comp-Prep 3.2 \u00b7 CompTIA A+",
+  "name": "Comp-Prep 4.0 \u00b7 CompTIA A+",
   "short_name": "Comp-Prep",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#07111f",
+  "background_color": "#f6f7fb",
+  "theme_color": "#f6f7fb",
   "icons": [
     {
       "src": "icon-192.png",

@@ -1,5 +1,22 @@
-const CACHE='aplus-prep-v32-20261130';
-const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('aplus-prep-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{if(!r.ok)throw Error('Navigation unavailable');return r}).catch(()=>caches.match('./index.html')));return}e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
+const version='comp-prep4-'+self.registration.scope+'-c4c01e02a5ca';
+const folder=self.registration.scope;
+const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+self.addEventListener('install', e=>e.waitUntil((async()=>{
+ const c=await caches.open(version);
+ await c.addAll(files.map(p=>new Request(new URL(p,folder),{cache:'reload'})));
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate', e=>e.waitUntil((async()=>{
+ for(const k of await caches.keys())if(k.startsWith('comp-prep4-'+folder+'-')&&k!==version)await caches.delete(k);
+ await self.clients.claim();
+})()));
+self.addEventListener('fetch',e=>{
+ const req=e.request,u=new URL(req.url);
+ if(req.method!=='GET'||!u.href.startsWith(folder))return;
+ if(req.mode==='navigate')e.respondWith((async()=>{
+   const c=await caches.open(version);
+   try{const r=await fetch(req,{cache:'no-cache'});if(r.ok)return r}catch{}
+   return await c.match(folder+'index.html')||Response.error()
+ })());
+ else if(files.includes(u.href.slice(folder.length)))e.respondWith(caches.open(version).then(async c=>await c.match(req)||fetch(req)));
+});

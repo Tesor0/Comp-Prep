@@ -1,4 +1,4 @@
-const version='comp-prep4-'+self.registration.scope+'-785d768b73cf';
+const version='comp-prep4-'+self.registration.scope+'-3b42bfc5335c';
 const folder=self.registration.scope;
 const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install', e=>e.waitUntil((async()=>{
